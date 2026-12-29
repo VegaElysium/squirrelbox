@@ -58,11 +58,13 @@ public sealed class SquirrelBoxPigeonExecutionInterceptor : IConsumeExecutionInt
                             failure.Metadata[item.Key] = item.Value;
                 }
                 await _inbox.FailCurrentAsync(failure, cancellationToken);
-                if (failure.IsReported)
-                    return;
+                if (!failure.IsReported)
+                    throw;
             }
-
-            throw;
+            else
+            {
+                throw;
+            }
         }
     }
 }
